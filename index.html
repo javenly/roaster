@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roaster</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .roast {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Roaster</h1>
+    <button onclick="generateRoast()">Get Roast</button>
+    <div class="roast" id="roast"></div>
+
+    <script>
+        const roasts = [
+            "You're so fat that even Dora can't explore you",
+            "You're so fat that when you skip a meal the whole stock market crashes",
+            "You're so fat that when you die it is the end of world hunger",
+            "You're so ugly that even hello kitty looks away",
+            "You're so ugly that even your mom was disappointed",
+            "You're so ugly that when you were born the doctor slapped your parents",
+            "You're so ugly that when you were born the doctor said 'Congratulations! It's a cow!'",
+            "You're so ugly that when you were born the doctor said 'Congratulations! It's a monster!'",
+            "You're so stupid you tried to climb mountain dew",
+            "You're so stupid you thought a quarterback was a refund",
+            "You're so stupid you thought a hot dog was a Dog in a microwave, if you knew what a microwave was",
+            "You're so stupid you thought a chicken was a cow that lays eggs"
+        ];
+
+        function generateRoast() {
+            const randomIndex = Math.floor(Math.random() * roasts.length);
+            document.getElementById('roast').innerText = roasts[randomIndex];
+        }
+    </script>
+</body>
+</html>

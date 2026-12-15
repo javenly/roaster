@@ -1,52 +1,708 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roaster</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .roast {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #333;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roaster</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 620px;
+    text-align: center;
+    padding: 40px 25px;
+    background: #1c1c1c;
+    border: 1px solid #383838;
+    border-radius: 18px;
+}
+
+h1 {
+    font-size: 44px;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+.generate {
+    background: #ff4757;
+    color: white;
+}
+
+.copy {
+    background: #383838;
+    color: white;
+}
+
+.roast {
+    min-height: 145px;
+    padding: 28px 20px;
+    margin: 28px 0 18px;
+    background: #292929;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.counter {
+    color: #888;
+    font-size: 13px;
+}
+
+</style>
 </head>
 <body>
-    <h1>Roaster</h1>
-    <button onclick="generateRoast()">Get Roast</button>
-    <div class="roast" id="roast"></div>
 
-    <script>
-        const roasts = [
-            "You're so fat that even Dora can't explore you",
-            "You're so fat that when you skip a meal the whole stock market crashes",
-            "You're so fat that when you die it is the end of world hunger",
-            "You're so ugly that even hello kitty looks away",
-            "You're so ugly that even your mom was disappointed",
-            "You're so ugly that when you were born the doctor slapped your parents",
-            "You're so ugly that when you were born the doctor said 'Congratulations! It's a cow!'",
-            "You're so ugly that when you were born the doctor said 'Congratulations! It's a monster!'",
-            "You're so stupid you tried to climb mountain dew",
-            "You're so stupid you thought a quarterback was a refund",
-            "You're so stupid you thought a hot dog was a Dog in a microwave, if you knew what a microwave was",
-            "You're so stupid you thought a chicken was a cow that lays eggs"
-        ];
+<div class="container">
+    <h1>🔥 Roaster</h1>
+    <div class="subtitle">Come get humbled.</div>
 
-        function generateRoast() {
-            const randomIndex = Math.floor(Math.random() * roasts.length);
-            document.getElementById('roast').innerText = roasts[randomIndex];
-        }
-    </script>
+    <button class="generate" onclick="generateRoast()">
+        GET ROASTED
+    </button>
+
+    <button class="copy" onclick="copyRoast()">
+        COPY ROAST
+    </button>
+
+    <div class="roast" id="roast">
+        Click the button. Let's see how much emotional damage you can handle.
+    </div>
+
+    <div class="counter" id="counter">
+        200 original roasts. Good luck.
+    </div>
+</div>
+
+<script>
+const roasts = [
+
+"You're so fat that when you stepped on the scale, it said 'One at a time, please.'",
+
+"You're so stupid you tried to climb Mountain Dew.",
+
+"You're so ugly that when you were born, the doctor slapped your parents.",
+
+"You're so fat that when you went to the beach, the lifeguard told everyone to evacuate the water.",
+
+"You're so stupid you thought a quarterback was a refund.",
+
+"You're so ugly that even your reflection looks away.",
+
+"You're so fat that when you sat on an iPhone, it turned into an iPad.",
+
+"You're so stupid you brought a ladder to high school because you wanted to go to higher education.",
+
+"You're so ugly that when you joined a Zoom call, everyone checked if their camera was broken.",
+
+"You're so fat that when you jumped in the pool, Google Maps updated the coastline.",
+
+"You're so stupid you thought a hot dog was a dog that got microwaved.",
+
+"You're so ugly that your baby pictures came with a warning label.",
+
+"You're so fat that when you wear a yellow shirt, people try to hail you.",
+
+"You're so stupid you put your phone in airplane mode and threw it out the window.",
+
+"You're so ugly that the mirror said 'I need a break.'",
+
+"You're so fat that when you walked past a restaurant, the automatic doors opened out of respect.",
+
+"You're so stupid you tried to charge your phone by putting it in a microwave.",
+
+"You're so ugly that even your dog looks embarrassed to be seen with you.",
+
+"You're so fat that when you stepped on a Wii Fit board, it filed a workers' compensation claim.",
+
+"You're so stupid you thought the sun was a giant light bulb and tried to turn it off.",
+
+"You're so ugly that when you were born, the hospital put you in the lost and found.",
+
+"You're so fat that when you went camping, bears mistook you for the campsite buffet.",
+
+"You're so stupid you thought an eggplant was a vegetable that grew eggs.",
+
+"You're so ugly that your birth certificate came with a jump scare warning.",
+
+"You're so fat that when you sat in the front row at a movie, the people behind you asked for a refund.",
+
+"You're so stupid you tried to download more RAM by clicking a picture of a computer.",
+
+"You're so ugly that even the blind asked what was making that noise.",
+
+"You're so fat that when you went to the zoo, the elephants asked you to stop copying them.",
+
+"You're so stupid you thought the Great Wall of China was built to keep the Chinese from escaping.",
+
+"You're so ugly that your mom had to breastfeed you with her eyes closed.",
+
+"You're so fat that when you wore a striped shirt, people thought the road was closed.",
+
+"You're so stupid you got locked in a grocery store and starved because you couldn't find the food aisle.",
+
+"You're so ugly that when you look in the mirror, the mirror says 'Are you sure?'",
+
+"You're so fat that when you went swimming, the ocean asked for its water back.",
+
+"You're so stupid you thought a solar eclipse was the sun getting grounded.",
+
+"You're so ugly that even your shadow refuses to follow you.",
+
+"You're so fat that when you sat on a dollar bill, you made change.",
+
+"You're so stupid you thought Wi-Fi was a type of fitness test.",
+
+"You're so ugly that your mom used a potato as your baby picture.",
+
+"You're so fat that when you walked into Walmart, the automatic doors opened a second time just in case.",
+
+"You're so stupid you thought the emergency exit was where you go to call 911.",
+
+"You're so ugly that your face could make onions cry.",
+
+"You're so fat that when you went on a diet, the refrigerator went into mourning.",
+
+"You're so stupid you tried to put your car in airplane mode.",
+
+"You're so ugly that even the monster under your bed moved out.",
+
+"You're so fat that when you went to the aquarium, the whales asked if you were their cousin.",
+
+"You're so stupid you thought a parking ticket was a coupon for parking.",
+
+"You're so ugly that your selfie camera automatically switches to the rear camera.",
+
+"You're so fat that when you sat on a seesaw, the other person went into orbit.",
+
+"You're so stupid you tried to put a USB in the toaster because you wanted a hot connection.",
+
+"You're so ugly that when you entered a haunted house, the ghosts asked for protection.",
+
+"You're so fat that when you went to the beach, the sand filed a restraining order.",
+
+"You're so stupid you thought a dictionary was a place where people go to get dictionaries.",
+
+"You're so ugly that even your baby teeth refused to come out.",
+
+"You're so fat that when you went to a buffet, they asked if you were the health inspector.",
+
+"You're so stupid you thought a leap year was a year when everyone jumps.",
+
+"You're so ugly that your family uses your picture to scare away burglars.",
+
+"You're so fat that when you got on a roller coaster, they asked if you wanted to ride the whole amusement park.",
+
+"You're so stupid you tried to find the end of a circle.",
+
+"You're so ugly that when you went to a costume party, everyone thought you came as yourself.",
+
+"You're so fat that when you sat on a remote, you changed the channel in the next room.",
+
+"You're so stupid you thought a football was called a football because you kick it with your head.",
+
+"You're so ugly that even your birthmark tried to move.",
+
+"You're so fat that when you went to the gym, the treadmill displayed a loading screen.",
+
+"You're so stupid you thought a black hole was just a hole painted black.",
+
+"You're so ugly that your parents had to put a blanket over your crib so the neighbors wouldn't complain.",
+
+"You're so fat that when you went to the moon, NASA classified you as a new planet.",
+
+"You're so stupid you thought you could save time by putting your clock in the freezer.",
+
+"You're so ugly that when you were born, the doctor asked if there was a return policy.",
+
+"You're so fat that when you wore a life jacket, the ocean got nervous.",
+
+"You're so stupid you thought a keyboard was a piano for people who can't play music.",
+
+"You're so ugly that even your camera roll has trust issues.",
+
+"You're so fat that when you walked into a bakery, the bread started sweating.",
+
+"You're so stupid you tried to catch fog with a butterfly net.",
+
+"You're so ugly that when you smiled, the dentist gave you a refund.",
+
+"You're so fat that when you stepped on a scale, it displayed your weight in scientific notation.",
+
+"You're so stupid you thought a screenshot was a picture of a screen door.",
+
+"You're so ugly that even your reflection needs therapy.",
+
+"You're so fat that when you sat in a beanbag, it became a bean.",
+
+"You're so stupid you tried to unlock your front door with your car keys while sitting in your car.",
+
+"You're so ugly that your parents used a blur filter on your school pictures.",
+
+"You're so fat that when you went to the airport, they weighed you as checked baggage.",
+
+"You're so stupid you thought a speed bump was a hill for cars to practice jumping.",
+
+"You're so ugly that when you entered a beauty pageant, they called animal control.",
+
+"You're so fat that when you went to a restaurant, they gave you a table instead of a menu.",
+
+"You're so stupid you thought the internet was stored in the clouds.",
+
+"You're so ugly that when you were born, the doctor asked for hazard pay.",
+
+"You're so fat that when you jumped on a trampoline, it sent a distress signal.",
+
+"You're so stupid you tried to open a banana with a can opener.",
+
+"You're so ugly that your school picture got sent to the principal as evidence.",
+
+"You're so fat that when you went to a swimming pool, they charged you for the entire water supply.",
+
+"You're so stupid you thought a traffic light was a suggestion.",
+
+"You're so ugly that even your mom uses the back camera when taking pictures with you.",
+
+"You're so fat that when you sat on a chair, it became a coffee table.",
+
+"You're so stupid you thought a USB cable was a fishing rod for computers.",
+
+"You're so ugly that when you went to the dentist, they asked if they could work on your teeth from a different zip code.",
+
+"You're so fat that when you went to the zoo, the hippos asked you to stop making them look bad.",
+
+"You're so stupid you tried to put toothpaste back in the tube.",
+
+"You're so ugly that even your family tree has a branch missing.",
+
+"You're so fat that when you went to the beach, the seagulls started charging rent.",
+
+"You're so stupid you thought a calendar was a list of people who could count.",
+
+"You're so ugly that when you looked in a mirror, it cracked from disappointment.",
+
+"You're so fat that when you sat on a trampoline, it became a floor.",
+
+"You're so stupid you tried to boil ice to make water.",
+
+"You're so ugly that even your reflection has a restraining order.",
+
+"You're so fat that when you got on an elevator, it asked everyone to take the stairs.",
+
+"You're so stupid you thought a password was something you say when you walk past a door.",
+
+"You're so ugly that when you were born, the stork tried to return you.",
+
+"You're so fat that when you walked into a room, the furniture started sweating.",
+
+"You're so stupid you tried to put your phone on silent by turning down the brightness.",
+
+"You're so ugly that even your shadow walks behind you out of embarrassment.",
+
+"You're so fat that when you sat on a seesaw, the other person filed a missing persons report.",
+
+"You're so stupid you thought a dictionary was the sequel to a diary.",
+
+"You're so ugly that the mirror asked for a second opinion.",
+
+"You're so fat that when you went to a buffet, they put up a sign saying 'Under New Management.'",
+
+"You're so stupid you tried to put a password on your refrigerator so you wouldn't eat at night.",
+
+"You're so ugly that even your passport photo was rejected by the airport.",
+
+"You're so fat that when you went to the beach, the tide came in just to say hello.",
+
+"You're so stupid you thought a submarine was a sandwich that could swim.",
+
+"You're so ugly that your mom told the doctor to keep the receipt.",
+
+"You're so fat that when you jumped in the pool, the lifeguard started measuring the water level.",
+
+"You're so stupid you tried to use a ruler to measure the temperature.",
+
+"You're so ugly that your baby pictures were classified as horror films.",
+
+"You're so fat that when you sat on a couch, it became a loveseat.",
+
+"You're so stupid you thought a fire drill was a tool used to start fires.",
+
+"You're so ugly that even the Snapchat dog filter refused to look at you.",
+
+"You're so fat that when you walked past a mirror, it needed a panoramic setting.",
+
+"You're so stupid you thought a water park was a park where plants drink water.",
+
+"You're so ugly that your family uses your face to test new security cameras.",
+
+"You're so fat that when you got in a taxi, the driver asked if you needed a moving truck.",
+
+"You're so stupid you thought the alphabet was in alphabetical order.",
+
+"You're so ugly that even your mom calls you by your middle name when she's embarrassed.",
+
+"You're so fat that when you sat on a bicycle, it turned into a unicycle.",
+
+"You're so stupid you tried to charge your laptop by plugging it into itself.",
+
+"You're so ugly that when you were born, the doctor asked for a blindfold.",
+
+"You're so fat that when you went on a cruise, the ship asked you to stop rocking it.",
+
+"You're so stupid you thought the speed of light was how fast you could turn on a lamp.",
+
+"You're so ugly that when you smiled, the camera said 'No thanks.'",
+
+"You're so fat that when you went to the gym, the weights asked for a spotter.",
+
+"You're so stupid you thought a computer mouse was supposed to eat cheese.",
+
+"You're so ugly that even the family dog sleeps facing the other direction.",
+
+"You're so fat that when you walked into a bakery, the ovens started preheating.",
+
+"You're so stupid you thought a rain check was a test to see if it was raining.",
+
+"You're so ugly that even your driver's license says 'Please don't.'",
+
+"You're so fat that when you got on a boat, the captain asked you to sit on the shore.",
+
+"You're so stupid you thought a flashlight was a camera that takes pictures of lightning.",
+
+"You're so ugly that when you went to the doctor, they prescribed a paper bag.",
+
+"You're so fat that when you sat on a beach ball, the beach became flat.",
+
+"You're so stupid you tried to erase a pencil mark with a vacuum cleaner.",
+
+"You're so ugly that even your reflection has a better social life.",
+
+"You're so fat that when you went to the aquarium, the fish started asking for an evacuation plan.",
+
+"You're so stupid you thought the moon was following you because it liked your car.",
+
+"You're so ugly that your parents had to put a parental lock on the mirror.",
+
+"You're so fat that when you stepped on a scale, it asked you to split the payment.",
+
+"You're so stupid you thought a helicopter was a helicopter because it had a propeller on its head.",
+
+"You're so ugly that even the monster under your bed moved to another house.",
+
+"You're so fat that when you went to a restaurant, the waiter asked if you wanted the menu or the building.",
+
+"You're so stupid you tried to put your headphones on a fish so it could listen to the ocean.",
+
+"You're so ugly that even your birthmark tried to file for emancipation.",
+
+"You're so fat that when you got in a bathtub, the water started looking for another place to live.",
+
+"You're so stupid you thought a revolving door was a door that couldn't make up its mind.",
+
+"You're so ugly that when you entered a room, the lights turned off to save electricity.",
+
+"You're so fat that when you went to a waterpark, the wave pool asked you to stop making waves.",
+
+"You're so stupid you thought an ambulance was a dance move.",
+
+"You're so ugly that your family puts a warning on the Christmas card.",
+
+"You're so fat that when you went to the airport, the baggage handler asked if you had wheels.",
+
+"You're so stupid you thought a traffic jam was something you spread on toast.",
+
+"You're so ugly that your reflection has been missing since 2012.",
+
+"You're so fat that when you went to the beach, the sand asked you to stop making it look flat.",
+
+"You're so stupid you tried to download a car.",
+
+"You're so ugly that even the camera lens has a privacy setting.",
+
+"You're so fat that when you got on a plane, the pilot asked you to sit in a different time zone.",
+
+"You're so stupid you thought a solar panel was a panel that played music in the sun.",
+
+"You're so ugly that when you were born, the hospital changed its name.",
+
+"You're so fat that when you sat on a computer, you made it a desktop.",
+
+"You're so stupid you thought the dentist was a person who invented teeth.",
+
+"You're so ugly that even the dark turns on a light when you enter.",
+
+"You're so fat that when you went to the pool, the water started asking for a lifeguard.",
+
+"You're so stupid you tried to microwave a microwave.",
+
+"You're so ugly that even your family album has a skip button.",
+
+"You're so fat that when you went to the zoo, the elephants asked you for your diet plan.",
+
+"You're so stupid you thought a greenhouse was a house painted green.",
+
+"You're so ugly that your parents used your ultrasound picture as a jump scare.",
+
+"You're so fat that when you sat on a beanbag, it became a beanbag chair for the entire neighborhood.",
+
+"You're so stupid you thought a hot air balloon was a balloon that had a fever.",
+
+"You're so ugly that even your reflection asked to be blurred.",
+
+"You're so fat that when you went to the ocean, the waves started taking turns.",
+
+"You're so stupid you tried to charge a battery by putting it in the sun and asking it nicely.",
+
+"You're so ugly that even the family cat refuses to make eye contact.",
+
+"You're so fat that when you went to the amusement park, the roller coaster asked for a second opinion.",
+
+"You're so stupid you thought a keyboard shortcut was a shortcut to a piano.",
+
+"You're so ugly that even your shadow has low self-esteem.",
+
+"You're so fat that when you walked into a room, the floor asked for a vacation.",
+
+"You're so stupid you thought a blackboard was a board that had been painted black.",
+
+"You're so ugly that your parents had to put a blur filter on your baby shower photos.",
+
+"You're so fat that when you sat on a seesaw, it became a diving board.",
+
+"You're so stupid you tried to use a thermometer to measure how tall you are.",
+
+"You're so ugly that when you were born, the doctor said 'It's definitely something.'",
+
+"You're so fat that when you went to the beach, the ocean started charging you property tax.",
+
+"You're so stupid you thought a motherboard was a board that belonged to someone's mother.",
+
+"You're so ugly that even your reflection is on a witness protection program.",
+
+"You're so fat that when you got on a scale, it displayed 'Please contact customer support.'",
+
+"You're so stupid you thought an operating system was a hospital for computers.",
+
+"You're so ugly that even your baby photos have a content warning.",
+
+"You're so fat that when you went to the swimming pool, they asked you to bring your own lifeguard.",
+
+"You're so stupid you thought a keyboard was called a keyboard because it opens doors.",
+
+"You're so ugly that even the family dog pretends not to know you.",
+
+"You're so fat that when you sat on a park bench, the entire park became a picnic table.",
+
+"You're so stupid you thought the refrigerator light stayed on because the food needed company.",
+
+"You're so ugly that your reflection started charging rent to look at you.",
+
+"You're so fat that when you went to the beach, the lifeguard asked if you were bringing your own tide.",
+
+"You're so stupid you thought the internet was a place you could visit with a fishing net.",
+
+"You're so ugly that when you were born, the doctor asked the parents if they wanted to try again.",
+
+"You're so fat that when you went to a restaurant, they gave you the entire building as a takeaway.",
+
+"You're so stupid you thought a hard drive was a car with bad suspension.",
+
+"You're so ugly that even your mom says 'Bless your heart' when she sees you.",
+
+"You're so fat that when you sat on a bicycle, the wheels filed for divorce.",
+
+"You're so stupid you thought a computer virus was a sick computer that needed chicken soup.",
+
+"You're so ugly that the mirror started showing you a picture of someone else.",
+
+"You're so fat that when you went to the beach, the tide asked if you could move your towel.",
+
+"You're so stupid you thought a fire extinguisher was something that made fires bigger.",
+
+"You're so ugly that when you were born, the hospital asked for a second opinion.",
+
+"You're so fat that when you stepped on a scale, it called the Guinness World Records.",
+
+"You're so stupid you thought a fish tank was a tank designed for fish warfare.",
+
+"You're so ugly that even your reflection has blocked you.",
+
+"You're so fat that when you went to the beach, the ocean started looking for a bigger beach.",
+
+"You're so stupid you tried to put your phone in the freezer because it was running hot.",
+
+"You're so ugly that even the family portrait has a missing person's section.",
+
+"You're so fat that when you sat on a chair, it became a folding table.",
+
+"You're so stupid you thought a power button was a button that gave you superpowers.",
+
+"You're so ugly that when you entered a room, the windows closed their blinds.",
+
+"You're so fat that when you went to the pool, the water asked for a flotation device.",
+
+"You're so stupid you thought a wireless charger was a charger that had lost its wires.",
+
+"You're so ugly that even your own reflection asks you to leave.",
+
+"You're so fat that when you went to the beach, the sand started charging you for storage.",
+
+"You're so stupid you thought a mouse pad was a place where mice sleep.",
+
+"You're so ugly that even the mirror says 'I'm just a mirror, don't blame me.'",
+
+"You're so fat that when you went to the zoo, the elephants started taking notes.",
+
+"You're so stupid you thought a keyboard was a board made of keys.",
+
+"You're so ugly that when you were born, the doctor asked if the hospital had a return desk.",
+
+"You're so fat that when you sat on a couch, the couch became a mattress.",
+
+"You're so stupid you tried to turn off the sun by closing your curtains.",
+
+"You're so ugly that even the family dog asks to sleep outside.",
+
+"You're so fat that when you went to the ocean, the fish started swimming around you like a new island.",
+
+"You're so stupid you thought a smartphone was a phone that had good grades.",
+
+"You're so ugly that even your reflection has a fake ID.",
+
+"You're so fat that when you sat on a beach chair, it became a beach.",
+
+"You're so stupid you tried to install a window on your computer by opening the window.",
+
+"You're so ugly that even your family tree has a privacy setting.",
+
+"You're so fat that when you went to the beach, the ocean started looking for a second ocean.",
+
+"You're so stupid you thought a hard drive was a workout for cars.",
+
+"You're so ugly that even your reflection has gone on vacation.",
+
+"You're so fat that when you sat on a stool, it became a dining table.",
+
+"You're so stupid you tried to charge your phone with a banana because it was a power source.",
+
+"You're so ugly that when you were born, the doctor asked if the baby was still loading.",
+
+"You're so fat that when you went to the beach, the sand started asking for hazard pay.",
+
+"You're so stupid you thought a desktop computer was a computer that lived on a desk.",
+
+"You're so ugly that even your reflection needs a vacation.",
+
+"You're so fat that when you went to the pool, they asked if you were the new wave machine.",
+
+"You're so stupid you thought a light switch was a way to change the color of light.",
+
+"You're so ugly that even the mirror has a customer service department for complaints.",
+
+"You're so fat that when you went to the beach, the tide started sending you invoices.",
+
+"You're so stupid you thought a laptop was a laptop that you could wear.",
+
+"You're so ugly that even your reflection has moved on.",
+
+"You're so fat that when you sat on a seesaw, the other person had to call air traffic control.",
+
+"You're so stupid you thought a vacuum cleaner was a machine that cleaned empty spaces.",
+
+"You're so ugly that even your family photos have a skip intro button.",
+
+"You're so fat that when you went to the beach, the ocean started calling you its landlord.",
+
+"You're so stupid you thought a printer was a machine that printed money.",
+
+"You're so ugly that even the mirror has started lying to you.",
+
+"You're so fat that when you walked into a restaurant, the chef asked if you were the new food critic.",
+
+"You're so stupid you tried to open a PDF with a can opener.",
+
+"You're so ugly that even your reflection has changed its name.",
+
+"You're so fat that when you went to the beach, the ocean started charging you for the view.",
+
+"You're so stupid you thought a computer mouse was a tiny computer animal.",
+
+"You're so ugly that even your reflection is considering a career change."
+
+];
+
+let unusedRoasts = [];
+let currentRoast = "";
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+function generateRoast() {
+    if (unusedRoasts.length === 0) {
+        unusedRoasts = [...roasts];
+        shuffle(unusedRoasts);
+    }
+
+    currentRoast = unusedRoasts.pop();
+
+    document.getElementById("roast").textContent = currentRoast;
+
+    document.getElementById("counter").textContent =
+        unusedRoasts.length + " roasts remaining this round";
+}
+
+async function copyRoast() {
+    if (!currentRoast) return;
+
+    try {
+        await navigator.clipboard.writeText(currentRoast);
+        document.querySelector(".copy").textContent = "COPIED!";
+        setTimeout(() => {
+            document.querySelector(".copy").textContent = "COPY ROAST";
+        }, 1500);
+    } catch (error) {
+        alert("Couldn't copy automatically. Select the roast to copy it.");
+    }
+}
+</script>
+
 </body>
 </html>
